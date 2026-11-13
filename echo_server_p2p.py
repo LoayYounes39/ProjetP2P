@@ -121,27 +121,27 @@ def main():
     os.makedirs(ROOT, exist_ok=True)
 
     # Créer et configurer le socket TCP du serveur
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
-        server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        server.bind(("", PORT))
-        server.listen()
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as socketServer:
+        socketServer.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        socketServer.bind(("", PORT))
+        socketServer.listen()
 
         print(f"Serveur sur le port {PORT}, dossier : {ROOT}")
 
         # Attendre les connexions des clients
         while True:
-            client, address = server.accept()
+            socketVersClient, address = socketServer.accept()
 
             try:
-                with client:
+                with socketVersClient:
                     # Analyser la requête reçue
-                    parser = HttpParser(client)
+                    parser = HttpParser(socketVersClient)
                     request = parser.parse()
 
                     if request is None:
                         continue
 
-                    response = HttpResponse(client)
+                    response = HttpResponse(socketVersClient)
                     service = FileService(ROOT)
 
                     # Accepter uniquement les méthodes GET et HEAD
@@ -168,7 +168,7 @@ def main():
 
                     # Envoyer le fichier uniquement pour une requête GET
                     if request.method == "GET":
-                        service.send_file(client, path)
+                        service.send_file(socketVersClient, path)
 
             except OSError:
                 # Ignorer les erreurs liées à une déconnexion du client
