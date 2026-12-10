@@ -1,0 +1,106 @@
+@startuml
+title Étape 2 - Téléchargement en parallèle par blocs (Range requests)
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+participant "HTTPRequest" as Req
+participant "Client" as C
+participant "Serveur\n(1..NB_SERVEURS)" as S
+participant "ServerHttpParser" as P
+participant "ServerHttpResponse" as R
+participant "ServerFileService" as FS
+participant "ClientHttpResponse" as CR
+participant "ClientFileService" as CFS
+
+note over C
+  Constantes :
+  NB_SERVEURS
+  TAILLE_PARTITION (ex : 4096 octets)
+end note
+note over S
+  NB_SERVEURS instances du Serveur
+  (un port par serveur), chacune
+  possède le fichier complet
+end note
+
+== 1. Connaître la taille du fichier (requête HEAD) ==
+C -> C : url = sys.argv[1]
+C -> Req : HTTPRequest(url)
+C -> S : connect() puis HEAD path
+S -> P : parse()
+P --> S : request (method = HEAD)
+S -> FS : get_path(request.url)
+FS --> S : path
+S -> R : send_headers(200, "OK", headers)
+R -> C : Content-Length, Accept-Ranges: bytes
+C -> CR : ClientHttpResponse(status, headers, body)
+C -> C : taille = Content-Length
+
+alt Accept-Ranges != "bytes"
+    C -> C : repli sur l'étape 1\n(téléchargement complet depuis un seul serveur)
+end
+
+== 2. Découpage du fichier en blocs (côté Client) ==
+C -> C : nb_blocs = ceil(taille / TAILLE_PARTITION)
+loop pour chaque bloc i de 0 à nb_blocs - 1
+    C -> C : debut = i * TAILLE_PARTITION
+    C -> C : fin = min(debut + TAILLE_PARTITION, taille) - 1
+    C -> C : serveur_i = random(1 .. NB_SERVEURS)
+end
+note right of C
+  Garantie : somme des tailles des blocs
+  = taille du fichier
+  (seul le dernier bloc peut être plus court)
+end note
+
+== 3. Téléchargement des blocs en parallèle (un thread par bloc) ==
+loop pour chaque bloc i de 0 à nb_blocs - 1 (un thread par bloc, exécutés en parallèle)
+    C -> S : connect(host, port_serveur_i)
+    C -> Req : send(socket) avec en-tête\nRange: bytes=debut_i-fin_i
+    Req -> S : GET path + Range: bytes=debut_i-fin_i
+    S -> P : parse()
+    P -> P : lecture de la ligne de requête\net des en-têtes (dont Range)
+    P --> S : request (method, url, range)
+    S -> FS : get_path(request.url)
+    FS --> S : path | None
+
+    alt path is None
+        S -> R : send_error(404, "Not Found")
+        R -> C : HTTP/1.1 404
+    else Range invalide ou hors du fichier
+        S -> R : send_error(416, "Range Not Satisfiable")
+        R -> C : HTTP/1.1 416
+    else Range valide
+        S -> R : send_headers(206, "Partial Content", headers)
+        note right of R
+          Content-Range: bytes debut_i-fin_i/taille
+          Content-Length: fin_i - debut_i + 1
+        end note
+        R -> C : HTTP/1.1 206 + en-têtes
+        S -> FS : send_file(socketVersClient, path, debut_i, longueur)
+        loop jusqu'à longueur octets envoyés
+            FS -> FS : file.seek(debut_i) puis read(≤ 65536)
+            FS -> C : sendall(bloc)
+        end
+    end
+
+    C -> CR : ClientHttpResponse(status, headers, body)
+
+    opt status != 206 ou erreur réseau
+        C -> C : serveur_i = random(1 .. NB_SERVEURS)
+        C -> S : nouvelle requête Range pour ce bloc
+        S --> C : 206 Partial Content + octets du bloc
+    end
+
+    C -> C : blocs[i] = body
+end
+C -> C : attendre la fin de tous les threads (join)
+
+== 4. Reconstitution du fichier ==
+C -> C : vérifie que somme(len(blocs[i])) == taille
+C -> C : contenu = b"".join(blocs[0 .. nb_blocs-1])\n(assemblage dans l'ordre des indices)
+C -> CFS : ClientFileService(filename)
+C -> CFS : save(contenu)
+CFS -> CFS : open(filename, "wb") + write(content)
+CFS --> C : fichier enregistré
+@enduml
