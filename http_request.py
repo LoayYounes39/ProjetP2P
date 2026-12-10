@@ -17,7 +17,7 @@ class ClientHttpRequest:
             self.path += "?" + parsed.query
 
     def send(self, sockClient, method="GET", debut=None, fin=None):
-    """Construit une requête HTTP (GET ou HEAD, avec Range optionnel) et l'envoie au serveur."""
+        """Construit une requête HTTP (GET ou HEAD, avec Range optionnel) et l'envoie au serveur."""
         request = method + " " + self.path + " HTTP/1.1\r\n"
         request += "Host: " + self.host + "\r\n"
 
@@ -33,8 +33,8 @@ class ClientHttpRequest:
 class ServerHttpRequest:
     """Stocke les informations de la requête HTTP reçue."""
 
-   def __init__(self, method, url, version, headers=None):
-    """Enregistre la méthode, l'URL, la version HTTP et les en-têtes de la requête."""
+    def __init__(self, method, url, version, headers=None):
+        """Enregistre la méthode, l'URL, la version HTTP et les en-têtes de la requête."""
         self.method = method
         self.url = url
         self.version = version

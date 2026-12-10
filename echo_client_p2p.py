@@ -12,8 +12,7 @@ from file_service import ClientFileService
 
 NB_SERVEURS = 3  # Nombre de serveurs à contacter pour le téléchargement
 TAILLE_PARTITION = 4096
-PORT_BASE = 8080
-
+PORT_BASE = 9000
 
 def demander_entier(message):
     """Demande un entier strictement positif ; retourne None si la saisie est invalide."""

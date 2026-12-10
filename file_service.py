@@ -38,20 +38,11 @@ class ServerFileService:
 
         return path
 
-    def send_file(self, client, path):
-        """Envoie le contenu du fichier au client par blocs de 65536 octets."""
-        with open(path, "rb") as file:
-            bloc = file.read(65536)
-
-            while bloc:
-                client.sendall(bloc)
-                bloc = file.read(65536)
-
     def parse_range(self, header, size):
-         """Retourne (debut, fin) inclus pour 'bytes=debut-fin', ou None si invalide."""
-
+        """Retourne (debut, fin) inclus pour 'bytes=debut-fin', ou None si invalide."""
         if not header.startswith("bytes="):
             return None
+
         # Extraire les bornes de la plage
         debut, fin = header[6:].split("-")
 
@@ -67,16 +58,15 @@ class ServerFileService:
         return debut, fin
 
     def send_file(self, client, path, debut=0, longueur=None):
-    """Envoie longueur octets du fichier à partir de `debut`, par blocs de 65536."""
-d
-    with open(path, "rb") as file:
-        file.seek(debut)
-        restant = longueur or os.path.getsize(path) - debut
+        """Envoie longueur octets du fichier à partir de `debut`, par blocs de 65536."""
+        with open(path, "rb") as file:
+            file.seek(debut)
+            restant = longueur if longueur is not None else os.path.getsize(path) - debut
 
-        while restant > 0:
-            bloc = file.read(65536)
-            if not bloc:
-                break
+            while restant > 0:
+                bloc = file.read(min(65536, restant))
+                if not bloc:
+                    break
 
-            client.sendall(bloc)
-            restant -= len(bloc)
+                client.sendall(bloc)
+                restant -= len(bloc)

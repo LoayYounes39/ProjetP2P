@@ -1,11 +1,12 @@
 from http_request import ServerHttpRequest
 from http_response import ClientHttpResponse
 
+
 class ClientHttpParser:
     """Reçoit et analyse la réponse HTTP du serveur."""
 
     def __init__(self, sockClient, head=False):
-    """Mémorise le socket client ; head=True si la requête était un HEAD (pas de corps)."""
+        """Mémorise le socket client ; head=True si la requête était un HEAD (pas de corps)."""
         self.sock = sockClient
         self.head = head
 
@@ -48,6 +49,7 @@ class ClientHttpParser:
 
         return ClientHttpResponse(status, entetes, body[:longueur])
 
+
 class ServerHttpParser:
     """Reçoit et analyse la requête HTTP du client."""
 
@@ -68,7 +70,7 @@ class ServerHttpParser:
 
             data += bloc
 
-       # Séparer la ligne de requête des en-têtes
+        # Séparer la ligne de requête des en-têtes
         lignes = data.split(b"\r\n\r\n")[0].decode(errors="replace").split("\r\n")
         elements = lignes[0].split()
 
