@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="etape2-classes" name="Étape 2 - Diagramme de classes">
+    <mxGraphModel dx="2977" dy="626" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontColor=#1a1a1a;" value="&lt;b&gt;Étape 2 - Diagramme de classes (Client / Serveur HTTP parallèle)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="1600" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_apps" parent="1" style="shape=folder;fontStyle=1;tabWidth=180;tabHeight=28;tabPosition=left;html=1;boundedLbl=1;labelInHeader=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;fillColor=#f0f6ff;strokeColor=#6c8ebf;fontSize=13;align=left;spacingLeft=10;verticalAlign=top;" value="Applications" vertex="1">
+          <mxGeometry height="230" width="1560" x="60" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_app" parent="pkg_apps" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&amp;lt;&amp;lt;module&amp;gt;&amp;gt;&amp;lt;br&amp;gt;&amp;lt;b&amp;gt;echo_client_p2p&amp;lt;/b&amp;gt;" vertex="1">
+          <mxGeometry height="194" width="450" x="110" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_app_attrs" parent="cls_client_app" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ NB_SERVEURS : int = 3&lt;br&gt;+ TAILLE_PARTITION : int = 4096&lt;br&gt;+ PORT_BASE : int = 8080" vertex="1">
+          <mxGeometry height="64" width="450" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_app_sep" parent="cls_client_app" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="450" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_app_meths" parent="cls_client_app" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ demander_entier(message : str) : int&lt;br&gt;+ menu() : dict&lt;br&gt;+ telecharger_bloc(request, i, debut, fin, blocs, nombre_serveurs) : void&lt;br&gt;+ main() : void" vertex="1">
+          <mxGeometry height="82" width="450" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_app" parent="pkg_apps" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&amp;lt;&amp;lt;module&amp;gt;&amp;gt;&amp;lt;br&amp;gt;&amp;lt;b&amp;gt;echo_server_p2p&amp;lt;/b&amp;gt;" vertex="1">
+          <mxGeometry height="122" width="320" x="1030" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_app_attrs" parent="cls_server_app" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ ROOT : str&lt;br&gt;+ PORT : int" vertex="1">
+          <mxGeometry height="46" width="320" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_app_sep" parent="cls_server_app" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="320" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_app_meths" parent="cls_server_app" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ main() : void" vertex="1">
+          <mxGeometry height="28" width="320" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_http" parent="1" style="shape=folder;fontStyle=1;tabWidth=180;tabHeight=28;tabPosition=left;html=1;boundedLbl=1;labelInHeader=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;fillColor=#f3faf2;strokeColor=#82b366;fontSize=13;align=left;spacingLeft=10;verticalAlign=top;" value="Couche HTTP" vertex="1">
+          <mxGeometry height="420" width="1560" x="60" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_req" parent="pkg_http" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&amp;lt;b&amp;gt;ClientHttpRequest&amp;lt;/b&amp;gt;" vertex="1">
+          <mxGeometry height="146" width="420" x="30" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_req_attrs" parent="cls_client_req" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ host : str&lt;br&gt;+ port : int&lt;br&gt;+ path : str" vertex="1">
+          <mxGeometry height="64" width="420" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_req_sep" parent="cls_client_req" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="420" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_req_meths" parent="cls_client_req" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(url : str)&lt;br&gt;+ send(sockClient : socket, method : str = &quot;GET&quot;, debut : int = None, fin : int = None) : void" vertex="1">
+          <mxGeometry height="46" width="420" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_parser" parent="pkg_http" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&amp;lt;b&amp;gt;ClientHttpParser&amp;lt;/b&amp;gt;" vertex="1">
+          <mxGeometry height="128" width="290" x="480" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_parser_attrs" parent="cls_client_parser" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ sock : socket&lt;br&gt;+ head : bool" vertex="1">
+          <mxGeometry height="46" width="290" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_parser_sep" parent="cls_client_parser" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="290" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_parser_meths" parent="cls_client_parser" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(sockClient : socket, head : bool = False)&lt;br&gt;+ parse() : ClientHttpResponse" vertex="1">
+          <mxGeometry height="46" width="290" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_resp" parent="pkg_http" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&amp;lt;b&amp;gt;ClientHttpResponse&amp;lt;/b&amp;gt;" vertex="1">
+          <mxGeometry height="128" width="290" x="480" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_resp_attrs" parent="cls_client_resp" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ status : int&lt;br&gt;+ headers : dict&lt;br&gt;+ body : bytes" vertex="1">
+          <mxGeometry height="64" width="290" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_resp_sep" parent="cls_client_resp" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="290" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_resp_meths" parent="cls_client_resp" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(status : int, headers : dict, body : bytes)" vertex="1">
+          <mxGeometry height="28" width="290" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_parser" parent="pkg_http" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&amp;lt;b&amp;gt;ServerHttpParser&amp;lt;/b&amp;gt;" vertex="1">
+          <mxGeometry height="110" width="310" x="820" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_parser_attrs" parent="cls_server_parser" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ client : socket" vertex="1">
+          <mxGeometry height="28" width="310" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_parser_sep" parent="cls_server_parser" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="310" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_parser_meths" parent="cls_server_parser" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(client : socket)&lt;br&gt;+ parse() : ServerHttpRequest" vertex="1">
+          <mxGeometry height="46" width="310" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_req" parent="pkg_http" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&amp;lt;b&amp;gt;ServerHttpRequest&amp;lt;/b&amp;gt;" vertex="1">
+          <mxGeometry height="146" width="360" x="820" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_req_attrs" parent="cls_server_req" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ method : str&lt;br&gt;+ url : str&lt;br&gt;+ version : str&lt;br&gt;+ headers : dict" vertex="1">
+          <mxGeometry height="82" width="360" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_req_sep" parent="cls_server_req" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_req_meths" parent="cls_server_req" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(method : str, url : str, version : str, headers : dict = None)" vertex="1">
+          <mxGeometry height="28" width="360" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_resp" parent="pkg_http" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&amp;lt;b&amp;gt;ServerHttpResponse&amp;lt;/b&amp;gt;" vertex="1">
+          <mxGeometry height="128" width="340" x="1190" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_resp_attrs" parent="cls_server_resp" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ client : socket" vertex="1">
+          <mxGeometry height="28" width="340" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_resp_sep" parent="cls_server_resp" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="340" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_resp_meths" parent="cls_server_resp" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(client : socket)&lt;br&gt;+ send_headers(code : int, message : str, headers : dict) : void&lt;br&gt;+ send_error(code : int, message : str) : void" vertex="1">
+          <mxGeometry height="64" width="340" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_files" parent="1" style="shape=folder;fontStyle=1;tabWidth=180;tabHeight=28;tabPosition=left;html=1;boundedLbl=1;labelInHeader=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;fillColor=#fffdf2;strokeColor=#d6b656;fontSize=13;align=left;spacingLeft=10;verticalAlign=top;" value="Couche Fichiers" vertex="1">
+          <mxGeometry height="220" width="1560" x="60" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_fs" parent="pkg_files" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="&amp;lt;b&amp;gt;ClientFileService&amp;lt;/b&amp;gt;" vertex="1">
+          <mxGeometry height="110" width="290" x="110" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_fs_attrs" parent="cls_client_fs" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ filename : str" vertex="1">
+          <mxGeometry height="28" width="290" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_fs_sep" parent="cls_client_fs" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="290" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_client_fs_meths" parent="cls_client_fs" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(filename : str)&lt;br&gt;+ save(content : bytes) : void" vertex="1">
+          <mxGeometry height="46" width="290" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_fs" parent="pkg_files" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="&amp;lt;b&amp;gt;ServerFileService&amp;lt;/b&amp;gt;" vertex="1">
+          <mxGeometry height="146" width="460" x="1050" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_fs_attrs" parent="cls_server_fs" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ root : str" vertex="1">
+          <mxGeometry height="28" width="460" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_fs_sep" parent="cls_server_fs" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="460" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_server_fs_meths" parent="cls_server_fs" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(root : str)&lt;br&gt;+ get_path(url : str) : str&lt;br&gt;+ parse_range(header : str, size : int) : tuple[int, int]&lt;br&gt;+ send_file(client : socket, path : str, debut : int = 0, longueur : int = None) : void" vertex="1">
+          <mxGeometry height="82" width="460" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_c_req" edge="1" parent="1" source="cls_client_app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cls_client_req" value="crée / envoie">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_c_parser" edge="1" parent="1" source="cls_client_app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cls_client_parser" value="lit réponse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_c_parser_resp" edge="1" parent="1" source="cls_client_parser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cls_client_resp" value="instancie">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_c_fs" edge="1" parent="1" source="cls_client_app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cls_client_fs" value="enregistre fichier">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="25" y="200" />
+              <mxPoint x="25" y="910" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_s_parser" edge="1" parent="1" source="cls_server_app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cls_server_parser" value="analyse requête">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_s_resp" edge="1" parent="1" source="cls_server_app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cls_server_resp" value="envoie réponse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_s_parser_req" edge="1" parent="1" source="cls_server_parser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.43;entryY=0;entryDx=0;entryDy=0;" target="cls_server_req" value="instancie">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_s_fs" edge="1" parent="1" source="cls_server_app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cls_server_fs" value="lit / découpe fichier">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1650" y="185" />
+              <mxPoint x="1650" y="920" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontColor=#1a1a1a;" value="&lt;b&gt;Étape 2 - Diagramme de classes (Client / Serveur HTTP parallèle avec codes de retour)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="1640" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-2" parent="1" style="shape=folder;fontStyle=1;tabWidth=190;tabHeight=28;tabPosition=left;html=1;boundedLbl=1;labelInHeader=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;fillColor=#f0f6ff;strokeColor=#6c8ebf;fontSize=13;align=left;spacingLeft=10;verticalAlign=top;" value="Applications" vertex="1">
+          <mxGeometry height="240" width="1600" x="60" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-3" parent="xzGFbqBSih41ofy5xaPL-2" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&amp;lt;&amp;lt;module&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;echo_client_p2p&lt;/b&gt;" vertex="1">
+          <mxGeometry height="198" width="450" x="90" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-4" parent="xzGFbqBSih41ofy5xaPL-3" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ NB_SERVEURS : int = 3&lt;br&gt;+ TAILLE_PARTITION : int = 4096&lt;br&gt;+ PORT_BASE : int = 8080" vertex="1">
+          <mxGeometry height="66" width="450" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-5" parent="xzGFbqBSih41ofy5xaPL-3" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="450" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-6" parent="xzGFbqBSih41ofy5xaPL-3" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ demander_entier(message : str) : int&lt;br&gt;+ menu() : dict&lt;br&gt;+ telecharger_bloc(request, i, debut, fin, blocs, nombre_serveurs) : void&lt;br&gt;+ main() : void" vertex="1">
+          <mxGeometry height="84" width="450" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-7" parent="xzGFbqBSih41ofy5xaPL-2" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;fillColor=#fff9e6;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontSize=11;" value="&lt;b&gt;Gestion côté Client :&lt;/b&gt;&lt;br&gt;• Timeout / connexion refusée&lt;br&gt;• Repli Étape 1 si Accept-Ranges != &quot;bytes&quot;&lt;br&gt;• Nouvel essai sur autre serveur (≤ NB_SERVEURS)" vertex="1">
+          <mxGeometry height="110" width="275" x="565" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-8" parent="xzGFbqBSih41ofy5xaPL-2" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&amp;lt;&amp;lt;module&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;echo_server_p2p&lt;/b&gt;" vertex="1">
+          <mxGeometry height="126" width="300" x="940" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-9" parent="xzGFbqBSih41ofy5xaPL-8" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ ROOT : str&lt;br&gt;+ PORT : int" vertex="1">
+          <mxGeometry height="48" width="300" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-10" parent="xzGFbqBSih41ofy5xaPL-8" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="300" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-11" parent="xzGFbqBSih41ofy5xaPL-8" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ main() : void" vertex="1">
+          <mxGeometry height="30" width="300" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-12" parent="xzGFbqBSih41ofy5xaPL-2" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;fillColor=#fff9e6;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontSize=11;" value="&lt;b&gt;Codes HTTP gérés :&lt;/b&gt;&lt;br&gt;• 200 OK / 206 Partial Content&lt;br&gt;• 400 Bad Request / 403 Forbidden&lt;br&gt;• 404 Not Found / 405 Method Not Allowed&lt;br&gt;• 416 Range Not Satisfiable&lt;br&gt;• 500 Internal Server Error" vertex="1">
+          <mxGeometry height="130" width="285" x="1275" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-13" edge="1" parent="xzGFbqBSih41ofy5xaPL-2" source="xzGFbqBSih41ofy5xaPL-3" style="endArrow=none;dashed=1;html=1;strokeColor=#d6b656;" target="xzGFbqBSih41ofy5xaPL-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-14" edge="1" parent="xzGFbqBSih41ofy5xaPL-2" source="xzGFbqBSih41ofy5xaPL-8" style="endArrow=none;dashed=1;html=1;strokeColor=#d6b656;" target="xzGFbqBSih41ofy5xaPL-12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-15" parent="1" style="shape=folder;fontStyle=1;tabWidth=190;tabHeight=28;tabPosition=left;html=1;boundedLbl=1;labelInHeader=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;fillColor=#f3faf2;strokeColor=#82b366;fontSize=13;align=left;spacingLeft=10;verticalAlign=top;" value="Couche HTTP" vertex="1">
+          <mxGeometry height="420" width="1600" x="60" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-16" parent="xzGFbqBSih41ofy5xaPL-15" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;ClientHttpRequest&lt;/b&gt;" vertex="1">
+          <mxGeometry height="150" width="420" x="30" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-17" parent="xzGFbqBSih41ofy5xaPL-16" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ host : str&lt;br&gt;+ port : int&lt;br&gt;+ path : str" vertex="1">
+          <mxGeometry height="66" width="420" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-18" parent="xzGFbqBSih41ofy5xaPL-16" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="420" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-19" parent="xzGFbqBSih41ofy5xaPL-16" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(url : str)&lt;br&gt;+ send(sockClient : socket, method : str = &quot;GET&quot;, debut : int = None, fin : int = None) : void" vertex="1">
+          <mxGeometry height="48" width="420" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-20" parent="xzGFbqBSih41ofy5xaPL-15" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;ClientHttpParser&lt;/b&gt;" vertex="1">
+          <mxGeometry height="132" width="290" x="480" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-21" parent="xzGFbqBSih41ofy5xaPL-20" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ sock : socket&lt;br&gt;+ head : bool" vertex="1">
+          <mxGeometry height="48" width="290" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-22" parent="xzGFbqBSih41ofy5xaPL-20" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="290" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-23" parent="xzGFbqBSih41ofy5xaPL-20" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(sockClient : socket, head : bool = False)&lt;br&gt;+ parse() : ClientHttpResponse" vertex="1">
+          <mxGeometry height="48" width="290" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-24" parent="xzGFbqBSih41ofy5xaPL-15" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;ClientHttpResponse&lt;/b&gt;" vertex="1">
+          <mxGeometry height="132" width="290" x="480" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-25" parent="xzGFbqBSih41ofy5xaPL-24" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ status : int&lt;br&gt;+ headers : dict&lt;br&gt;+ body : bytes" vertex="1">
+          <mxGeometry height="66" width="290" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-26" parent="xzGFbqBSih41ofy5xaPL-24" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="290" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-27" parent="xzGFbqBSih41ofy5xaPL-24" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(status : int, headers : dict, body : bytes)" vertex="1">
+          <mxGeometry height="30" width="290" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-28" parent="xzGFbqBSih41ofy5xaPL-15" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;ServerHttpParser&lt;/b&gt;" vertex="1">
+          <mxGeometry height="114" width="310" x="810" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-29" parent="xzGFbqBSih41ofy5xaPL-28" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ client : socket" vertex="1">
+          <mxGeometry height="30" width="310" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-30" parent="xzGFbqBSih41ofy5xaPL-28" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="310" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-31" parent="xzGFbqBSih41ofy5xaPL-28" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(client : socket)&lt;br&gt;+ parse() : ServerHttpRequest | None" vertex="1">
+          <mxGeometry height="48" width="310" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-32" parent="xzGFbqBSih41ofy5xaPL-15" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;ServerHttpRequest&lt;/b&gt;" vertex="1">
+          <mxGeometry height="150" width="360" x="810" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-33" parent="xzGFbqBSih41ofy5xaPL-32" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ method : str&lt;br&gt;+ url : str&lt;br&gt;+ version : str&lt;br&gt;+ headers : dict" vertex="1">
+          <mxGeometry height="84" width="360" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-34" parent="xzGFbqBSih41ofy5xaPL-32" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-35" parent="xzGFbqBSih41ofy5xaPL-32" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(method : str, url : str, version : str, headers : dict = None)" vertex="1">
+          <mxGeometry height="30" width="360" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-36" parent="xzGFbqBSih41ofy5xaPL-15" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;ServerHttpResponse&lt;/b&gt;" vertex="1">
+          <mxGeometry height="132" width="420" x="1150" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-37" parent="xzGFbqBSih41ofy5xaPL-36" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ client : socket" vertex="1">
+          <mxGeometry height="30" width="420" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-38" parent="xzGFbqBSih41ofy5xaPL-36" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="420" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-39" parent="xzGFbqBSih41ofy5xaPL-36" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(client : socket)&lt;br&gt;+ send_headers(code : int, message : str, headers : dict) : void&lt;br&gt;+ send_error(code : int, message : str, extra_headers : dict = None) : void" vertex="1">
+          <mxGeometry height="66" width="420" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-40" parent="1" style="shape=folder;fontStyle=1;tabWidth=190;tabHeight=28;tabPosition=left;html=1;boundedLbl=1;labelInHeader=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;fillColor=#fffdf2;strokeColor=#d6b656;fontSize=13;align=left;spacingLeft=10;verticalAlign=top;" value="Couche Fichiers" vertex="1">
+          <mxGeometry height="230" width="1600" x="60" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-41" parent="xzGFbqBSih41ofy5xaPL-40" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="&lt;b&gt;ClientFileService&lt;/b&gt;" vertex="1">
+          <mxGeometry height="114" width="290" x="110" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-42" parent="xzGFbqBSih41ofy5xaPL-41" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ filename : str" vertex="1">
+          <mxGeometry height="30" width="290" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-43" parent="xzGFbqBSih41ofy5xaPL-41" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="290" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-44" parent="xzGFbqBSih41ofy5xaPL-41" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(filename : str)&lt;br&gt;+ save(content : bytes) : void" vertex="1">
+          <mxGeometry height="48" width="290" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-45" parent="xzGFbqBSih41ofy5xaPL-40" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="&lt;b&gt;ServerFileService&lt;/b&gt;" vertex="1">
+          <mxGeometry height="150" width="500" x="1040" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-46" parent="xzGFbqBSih41ofy5xaPL-45" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ root : str" vertex="1">
+          <mxGeometry height="30" width="500" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-47" parent="xzGFbqBSih41ofy5xaPL-45" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="500" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-48" parent="xzGFbqBSih41ofy5xaPL-45" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ __init__(root : str)&lt;br&gt;+ get_path(url : str) : tuple[str | None, int]&lt;br&gt;+ parse_range(header : str, size : int) : tuple[int, int] | None&lt;br&gt;+ send_file(client : socket, path : str, debut : int = 0, longueur : int = None) : void" vertex="1">
+          <mxGeometry height="84" width="500" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-49" edge="1" parent="1" source="xzGFbqBSih41ofy5xaPL-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="xzGFbqBSih41ofy5xaPL-16" value="crée / envoie">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-50" edge="1" parent="1" source="xzGFbqBSih41ofy5xaPL-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.82;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="xzGFbqBSih41ofy5xaPL-20" value="lit réponse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-51" edge="1" parent="1" source="xzGFbqBSih41ofy5xaPL-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="xzGFbqBSih41ofy5xaPL-24" value="instancie">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-52" edge="1" parent="1" source="xzGFbqBSih41ofy5xaPL-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="xzGFbqBSih41ofy5xaPL-41" value="enregistre fichier">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="25" y="200" />
+              <mxPoint x="25" y="920" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-53" edge="1" parent="1" source="xzGFbqBSih41ofy5xaPL-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="xzGFbqBSih41ofy5xaPL-28" value="analyse requête">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-54" edge="1" parent="1" source="xzGFbqBSih41ofy5xaPL-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="xzGFbqBSih41ofy5xaPL-36" value="envoie réponse / erreurs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-55" edge="1" parent="1" source="xzGFbqBSih41ofy5xaPL-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.43;entryY=0;entryDx=0;entryDy=0;" target="xzGFbqBSih41ofy5xaPL-32" value="instancie">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzGFbqBSih41ofy5xaPL-56" edge="1" parent="1" source="xzGFbqBSih41ofy5xaPL-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#444444;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="xzGFbqBSih41ofy5xaPL-45" value="vérifie / lit / découpe">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1690" y="210" />
+              <mxPoint x="1690" y="930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
