@@ -1,5 +1,5 @@
 @startuml
-title Étape 2 - Téléchargement en parallèle par blocs (Range requests)
+title Étape 2 - Téléchargement en parallèle par blocs (Range requests) - avec codes de retour
 skinparam sequenceMessageAlign center
 skinparam responseMessageBelowArrow true
 
@@ -22,22 +22,46 @@ note over S
   (un port par serveur), chacune
   possède le fichier complet
 end note
+note over R
+  Codes de retour du serveur :
+  200 OK, 206 Partial Content,
+  400 Bad Request, 403 Forbidden,
+  404 Not Found, 405 Method Not Allowed,
+  416 Range Not Satisfiable
+end note
 
 == 1. Connaître la taille du fichier (requête HEAD) ==
 C -> C : url = sys.argv[1]
 C -> Req : HTTPRequest(url)
-C -> S : connect() puis HEAD path
-S -> P : parse()
-P --> S : request (method = HEAD)
-S -> FS : get_path(request.url)
-FS --> S : path
-S -> R : send_headers(200, "OK", headers)
-R -> C : Content-Length, Accept-Ranges: bytes
-C -> CR : ClientHttpResponse(status, headers, body)
-C -> C : taille = Content-Length
 
-alt Accept-Ranges != "bytes"
+alt serveur injoignable
+    C ->x S : connect(host, port)
+    C -> C : sys.exit("Erreur : connexion refusée")
+else délai dépassé (timeout)
+    C ->x S : connect(host, port)
+    C -> C : sys.exit("Erreur : délai dépassé")
+else connexion établie
+    C -> S : connect(host, port) puis HEAD path
+    S -> P : parse()
+    P --> S : request (method = HEAD)
+    S -> FS : get_path(request.url)
+    FS --> S : (path, 200)
+    S -> R : send_headers(200, "OK", headers)
+    R -> C : 200 OK + Content-Length, Accept-Ranges: bytes
+    note right of S
+      En cas d'erreur, le serveur répond
+      avec les mêmes codes que dans la partie 3
+      (400, 403, 404, 405)
+    end note
+    C -> CR : ClientHttpResponse(status, headers, body)
+end
+
+alt status != 200 (400, 403, 404, 405)
+    C -> C : sys.exit("Erreur HTTP : " + status)
+else Accept-Ranges != "bytes"
     C -> C : repli sur l'étape 1\n(téléchargement complet depuis un seul serveur)
+else status == 200 et Accept-Ranges == "bytes"
+    C -> C : taille = Content-Length
 end
 
 == 2. Découpage du fichier en blocs (côté Client) ==
@@ -60,47 +84,79 @@ loop pour chaque bloc i de 0 à nb_blocs - 1 (un thread par bloc, exécutés en 
     Req -> S : GET path + Range: bytes=debut_i-fin_i
     S -> P : parse()
     P -> P : lecture de la ligne de requête\net des en-têtes (dont Range)
-    P --> S : request (method, url, range)
-    S -> FS : get_path(request.url)
-    FS --> S : path | None
 
-    alt path is None
-        S -> R : send_error(404, "Not Found")
-        R -> C : HTTP/1.1 404
-    else Range invalide ou hors du fichier
-        S -> R : send_error(416, "Range Not Satisfiable")
-        R -> C : HTTP/1.1 416
-    else Range valide
-        S -> R : send_headers(206, "Partial Content", headers)
-        note right of R
-          Content-Range: bytes debut_i-fin_i/taille
-          Content-Length: fin_i - debut_i + 1
-        end note
-        R -> C : HTTP/1.1 206 + en-têtes
-        S -> FS : send_file(socketVersClient, path, debut_i, longueur)
-        loop jusqu'à longueur octets envoyés
-            FS -> FS : file.seek(debut_i) puis read(≤ 65536)
-            FS -> C : sendall(bloc)
+    alt ligne de requête invalide (len(elements) != 3)
+        P --> S : None
+        S -> R : send_error(400, "Bad Request")
+        R -> C : 400 Bad Request
+    else requête valide
+        P --> S : request (method, url, range)
+
+        alt méthode ∉ {GET, HEAD}
+            S -> R : send_error(405, "Method Not Allowed")
+            R -> C : 405 Method Not Allowed
+        else méthode GET ou HEAD
+            S -> FS : get_path(request.url)
+            FS --> S : (path, 200) | (None, 403) | (None, 404)
+
+            alt chemin hors du dossier partagé
+                S -> R : send_error(403, "Forbidden")
+                R -> C : 403 Forbidden
+            else fichier inexistant
+                S -> R : send_error(404, "Not Found")
+                R -> C : 404 Not Found
+            else Range invalide ou hors du fichier
+                S -> R : send_error(416, "Range Not Satisfiable")
+                R -> C : 416 Range Not Satisfiable\nContent-Range: bytes */taille
+            else Range valide
+                S -> R : send_headers(206, "Partial Content", headers)
+                note right of R
+                  Content-Range: bytes debut_i-fin_i/taille
+                  Content-Length: fin_i - debut_i + 1
+                end note
+                R -> C : 206 Partial Content + en-têtes
+                S -> FS : send_file(socketVersClient, path, debut_i, longueur)
+                loop jusqu'à longueur octets envoyés
+                    FS -> FS : file.seek(debut_i) puis read(≤ 65536)
+                    FS -> C : sendall(bloc)
+                end
+            end
         end
     end
 
     C -> CR : ClientHttpResponse(status, headers, body)
 
     opt status != 206 ou erreur réseau
-        C -> C : serveur_i = random(1 .. NB_SERVEURS)
+        note right of C
+          Erreurs réseau possibles :
+          connexion refusée, délai dépassé,
+          corps incomplet (Content-Length non atteint)
+        end note
+        C -> C : essaie un autre serveur\n(au plus NB_SERVEURS tentatives)
         C -> S : nouvelle requête Range pour ce bloc
         S --> C : 206 Partial Content + octets du bloc
     end
 
-    C -> C : blocs[i] = body
+    alt bloc reçu avec le statut 206
+        C -> C : blocs[i] = body
+    else tous les serveurs ont échoué
+        C -> C : blocs[i] reste None
+    end
 end
 C -> C : attendre la fin de tous les threads (join)
+note over C
+  Serveur injoignable et délai dépassé peuvent survenir
+  dès connect() ou pendant n'importe quel recv().
+end note
 
 == 4. Reconstitution du fichier ==
-C -> C : vérifie que somme(len(blocs[i])) == taille
-C -> C : contenu = b"".join(blocs[0 .. nb_blocs-1])\n(assemblage dans l'ordre des indices)
-C -> CFS : ClientFileService(filename)
-C -> CFS : save(contenu)
-CFS -> CFS : open(filename, "wb") + write(content)
-CFS --> C : fichier enregistré
+alt un bloc est None ou somme(len(blocs[i])) != taille
+    C -> C : sys.exit("Téléchargement incomplet")\n(aucun fichier n'est créé)
+else tous les blocs sont reçus
+    C -> C : contenu = b"".join(blocs[0 .. nb_blocs-1])\n(assemblage dans l'ordre des indices)
+    C -> CFS : ClientFileService(filename)
+    C -> CFS : save(contenu)
+    CFS -> CFS : open(filename, "wb") + write(content)
+    CFS --> C : fichier enregistré
+end
 @enduml
