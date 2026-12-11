@@ -13,21 +13,13 @@ participant "ClientHttpResponse" as CR
 participant "ClientFileService" as CFS
 
 note over C
-  Constantes :
-  NB_SERVEURS
-  TAILLE_PARTITION (ex : 4096 octets)
+  Constantes : NB_SERVEURS, TAILLE_PARTITION (ex : 4096 octets)
 end note
 note over S
-  NB_SERVEURS instances du Serveur
-  (un port par serveur), chacune
-  possède le fichier complet
+  NB_SERVEURS instances (1 port/serveur), chacune possède le fichier complet
 end note
 note over R
-  Codes de retour du serveur :
-  200 OK, 206 Partial Content,
-  400 Bad Request, 403 Forbidden,
-  404 Not Found, 405 Method Not Allowed,
-  416 Range Not Satisfiable
+  Codes retour : 200, 206, 400, 403, 404, 405, 416
 end note
 
 == 1. Connaître la taille du fichier (requête HEAD) ==
@@ -49,9 +41,7 @@ else connexion établie
     S -> R : send_headers(200, "OK", headers)
     R -> C : 200 OK + Content-Length, Accept-Ranges: bytes
     note right of S
-      En cas d'erreur, le serveur répond
-      avec les mêmes codes que dans la partie 3
-      (400, 403, 404, 405)
+      En cas d'erreur, mêmes codes qu'à l'étape 3 (400, 403, 404, 405)
     end note
     C -> CR : ClientHttpResponse(status, headers, body)
 end
@@ -67,73 +57,60 @@ end
 == 2. Découpage du fichier en blocs (côté Client) ==
 C -> C : nb_blocs = ceil(taille / TAILLE_PARTITION)
 loop pour chaque bloc i de 0 à nb_blocs - 1
-    C -> C : debut = i * TAILLE_PARTITION
-    C -> C : fin = min(debut + TAILLE_PARTITION, taille) - 1
-    C -> C : serveur_i = random(1 .. NB_SERVEURS)
+    C -> C : debut = i * TAILLE_PARTITION\nfin = min(debut + TAILLE_PARTITION, taille) - 1\nserveur_i = random(1 .. NB_SERVEURS)
 end
 note right of C
-  Garantie : somme des tailles des blocs
-  = taille du fichier
+  Somme des tailles des blocs = taille du fichier
   (seul le dernier bloc peut être plus court)
 end note
 
 == 3. Téléchargement des blocs en parallèle (un thread par bloc) ==
-loop pour chaque bloc i de 0 à nb_blocs - 1 (un thread par bloc, exécutés en parallèle)
+par pour chaque bloc i de 0 à nb_blocs - 1 (threads en parallèle)
     C -> S : connect(host, port_serveur_i)
     C -> Req : send(socket) avec en-tête\nRange: bytes=debut_i-fin_i
     Req -> S : GET path + Range: bytes=debut_i-fin_i
     S -> P : parse()
-    P -> P : lecture de la ligne de requête\net des en-têtes (dont Range)
+    P --> S : request (method, url, range) | None
 
-    alt ligne de requête invalide (len(elements) != 3)
-        P --> S : None
+    ' --- Clauses de garde à plat (remplace les 4 alt imbriqués) ---
+    alt ligne de requête invalide (request == None)
         S -> R : send_error(400, "Bad Request")
         R -> C : 400 Bad Request
-    else requête valide
-        P --> S : request (method, url, range)
-
-        alt méthode ∉ {GET, HEAD}
-            S -> R : send_error(405, "Method Not Allowed")
-            R -> C : 405 Method Not Allowed
-        else méthode GET ou HEAD
-            S -> FS : get_path(request.url)
-            FS --> S : (path, 200) | (None, 403) | (None, 404)
-
-            alt chemin hors du dossier partagé
-                S -> R : send_error(403, "Forbidden")
-                R -> C : 403 Forbidden
-            else fichier inexistant
-                S -> R : send_error(404, "Not Found")
-                R -> C : 404 Not Found
-            else Range invalide ou hors du fichier
-                S -> R : send_error(416, "Range Not Satisfiable")
-                R -> C : 416 Range Not Satisfiable\nContent-Range: bytes */taille
-            else Range valide
-                S -> R : send_headers(206, "Partial Content", headers)
-                note right of R
-                  Content-Range: bytes debut_i-fin_i/taille
-                  Content-Length: fin_i - debut_i + 1
-                end note
-                R -> C : 206 Partial Content + en-têtes
-                S -> FS : send_file(socketVersClient, path, debut_i, longueur)
-                loop jusqu'à longueur octets envoyés
-                    FS -> FS : file.seek(debut_i) puis read(≤ 65536)
-                    FS -> C : sendall(bloc)
-                end
-            end
-        end
+    else méthode ∉ {GET, HEAD}
+        S -> R : send_error(405, "Method Not Allowed")
+        R -> C : 405 Method Not Allowed
+    else chemin hors du dossier partagé (get_path -> 403)
+        S -> FS : get_path(request.url)
+        FS --> S : (None, 403)
+        S -> R : send_error(403, "Forbidden")
+        R -> C : 403 Forbidden
+    else fichier inexistant (get_path -> 404)
+        S -> FS : get_path(request.url)
+        FS --> S : (None, 404)
+        S -> R : send_error(404, "Not Found")
+        R -> C : 404 Not Found
+    else Range invalide ou hors du fichier
+        S -> R : send_error(416, "Range Not Satisfiable")
+        R -> C : 416 Range Not Satisfiable\nContent-Range: bytes */taille
+    else requête et Range valides
+        S -> FS : get_path(request.url)
+        FS --> S : (path, 200)
+        S -> R : send_headers(206, "Partial Content", headers)
+        note right of R
+          Content-Range: bytes debut_i-fin_i/taille
+          Content-Length: fin_i - debut_i + 1
+        end note
+        R -> C : 206 Partial Content + en-têtes
+        S -> FS : send_file(socketVersClient, path, debut_i, longueur)
+        FS -> FS : boucle file.seek(debut_i) + read(≤ 65536)\njusqu'à longueur octets
+        FS -> C : sendall(bloc)
     end
 
     C -> CR : ClientHttpResponse(status, headers, body)
 
-    opt status != 206 ou erreur réseau
-        note right of C
-          Erreurs réseau possibles :
-          connexion refusée, délai dépassé,
-          corps incomplet (Content-Length non atteint)
-        end note
-        C -> C : essaie un autre serveur\n(au plus NB_SERVEURS tentatives)
-        C -> S : nouvelle requête Range pour ce bloc
+    opt status != 206 ou erreur réseau (refus, timeout, corps incomplet)
+        C -> C : essaie un autre serveur (au plus NB_SERVEURS tentatives)
+        C -> S : nouvelle requête GET + Range pour ce bloc
         S --> C : 206 Partial Content + octets du bloc
     end
 
@@ -144,10 +121,6 @@ loop pour chaque bloc i de 0 à nb_blocs - 1 (un thread par bloc, exécutés en 
     end
 end
 C -> C : attendre la fin de tous les threads (join)
-note over C
-  Serveur injoignable et délai dépassé peuvent survenir
-  dès connect() ou pendant n'importe quel recv().
-end note
 
 == 4. Reconstitution du fichier ==
 alt un bloc est None ou somme(len(blocs[i])) != taille
